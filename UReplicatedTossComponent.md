@@ -97,3 +97,6 @@ Return a pointer to current Aim Trail Niagara System Instance
 
 ![image](https://github.com/Klian326/-Public-ReplicatedToss/assets/48155922/c301c53a-6323-42a9-9527-590507c390e7)
 
+* OnReplicatedTossActive [Server & Clients] = Replicated event, both server and clients, when the component's been activated or deactivated
+* OnPrevisionValidityChange [Server & Clients] = Replicated event, both server and clients, when the current prevision changes its validity
+* OnActorTossed [Server] = Server event, when and actor has been tossed. Happens on server assuming the tossed actor is set as both "bReplicates" and "bReplicateMovement"
