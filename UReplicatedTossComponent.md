@@ -7,6 +7,7 @@ Parent: [UActorComponent](https://docs.unrealengine.com/5.1/en-US/API/Runtime/En
 This component contains all the logics needed. It's fully replicated and optimized, mostly using replicated properties and server calls to update those properties from clients to the server. Then the unreal networking system will provide correct synchronization between server and all the other clients.
 
 ***
+
 ## Toss Origin
 
 In order to correctly work, this variable MUST be set, preferably during BeginPlay event.
@@ -42,6 +43,8 @@ Any [USceneComponent](https://docs.unrealengine.com/5.1/en-US/API/Runtime/Engine
 * ![Icon_Vector](https://github.com/Klian326/UnrealDocResources/assets/48155922/33654158-b193-46c8-bccb-c6c97b127bbc) **GetTossOriginRightVector** = Return component's right vector (World)
 * ![Icon_Vector](https://github.com/Klian326/UnrealDocResources/assets/48155922/33654158-b193-46c8-bccb-c6c97b127bbc) **GetTossOriginUpVector** = Return component's up vector (World)
 
+***
+
 ## Properties
 
 ![image](https://github.com/Klian326/-Public-ReplicatedToss/assets/48155922/4db80d2b-7aa0-49f9-9107-dd4de27d60ff)
@@ -49,6 +52,8 @@ Any [USceneComponent](https://docs.unrealengine.com/5.1/en-US/API/Runtime/Engine
 * ![Icon_Bool](https://github.com/Klian326/-Public-VRPhysicsBrawl/assets/48155922/e01833b4-e61e-46cc-925f-050b7dc798e7) **bAlwaysEnablePhysics** = This component should enable physics to the target actor, if it's not simulating when tossed?
 
 * ![Icon_Bool](https://github.com/Klian326/-Public-VRPhysicsBrawl/assets/48155922/e01833b4-e61e-46cc-925f-050b7dc798e7) **bReplicatesPrevision** = Should replicate prevision arch visibility to everybody in the current session?;
+
+***
 
 ## Functions
 
@@ -93,6 +98,8 @@ These two functions are used to toss an existing actor, or spawn and toss a spec
 Return a pointer to current Aim Trail Niagara System Instance
 
 ![image](https://github.com/Klian326/-Public-ReplicatedToss/assets/48155922/3b4abbbf-86f4-4bf7-83c3-f76274ce3ff7)
+
+***
 
 ## Assignables
 
