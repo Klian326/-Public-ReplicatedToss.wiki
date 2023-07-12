@@ -97,7 +97,7 @@ These two functions are used to toss an existing actor, or spawn and toss a spec
 
 Return a pointer to current Aim Trail Niagara System Instance
 
-![image](https://github.com/Klian326/-Public-ReplicatedToss/assets/48155922/3b4abbbf-86f4-4bf7-83c3-f76274ce3ff7)
+![image](https://github.com/Klian326/-Public-ReplicatedToss/assets/48155922/3910716d-59b5-4e3d-abcc-6e5af2df906d)
 
 ***
 
@@ -108,3 +108,9 @@ Return a pointer to current Aim Trail Niagara System Instance
 * **OnReplicatedTossActive** [Server & Clients] = Replicated event, both server and clients, when the component's been activated or deactivated
 * **OnPrevisionValidityChange** [Server & Clients] = Replicated event, both server and clients, when the current prevision changes its validity
 * **OnActorTossed** [Server] = Server event, when and actor has been tossed. Happens on server assuming the tossed actor is set as both "bReplicates" and "bReplicateMovement"
+
+![image](https://github.com/Klian326/-Public-ReplicatedToss/assets/48155922/e738d03f-c2aa-4b49-b912-a08334b7cfac)
+
+![image](https://github.com/Klian326/-Public-ReplicatedToss/assets/48155922/055a426c-8981-45f1-881e-419fee1e1726)
+
+![image](https://github.com/Klian326/-Public-ReplicatedToss/assets/48155922/bd058412-aa98-49be-b83a-b9f2fecf2c37)
