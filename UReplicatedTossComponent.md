@@ -19,29 +19,28 @@ Any [USceneComponent](https://docs.unrealengine.com/5.1/en-US/API/Runtime/Engine
 
 ![image](https://github.com/Klian326/-Public-ReplicatedToss/assets/48155922/9e4ec382-dfd8-4b8a-a319-5ab3406de4f5)
 
-* GetTossOrigin = 
-
-* GetTossOriginSocket = 
+* ![Icon_Pointer](https://github.com/Klian326/-Public-VRPhysicsBrawl/assets/48155922/b0fe1b1f-058f-4395-8100-18552b44ba64) GetTossOrigin = Return the origin component if it's been registered
+* ![Icon_Name](https://github.com/Klian326/UnrealDocResources/assets/48155922/c593a170-f382-41f7-a32d-b4d02c08bcb8) GetTossOriginSocket = Return the component's socket if set
 
 ***
 
-* GetTossOriginTransform = 
-* GetTossOriginLocation = 
-* GetTossOriginRotation = 
-* GetTossOriginQuat = 
+* ![Icon_Transform](https://github.com/Klian326/UnrealDocResources/assets/48155922/913d43cb-a500-4f31-8ff2-e166930b038b) GetTossOriginTransform = Return component's transform (World)
+* ![Icon_Vector](https://github.com/Klian326/UnrealDocResources/assets/48155922/33654158-b193-46c8-bccb-c6c97b127bbc) GetTossOriginLocation = Return component's location (World)
+* ![Icon_Rotator](https://github.com/Klian326/UnrealDocResources/assets/48155922/06872ff9-dae8-4ff9-b877-734b34d30c7b) GetTossOriginRotation = Return component's rotation (World)
+* ![Icon_Struct](https://github.com/Klian326/-Public-VRPhysicsBrawl/assets/48155922/bad91a16-e7ba-48ba-a37d-26df9e7cb173) GetTossOriginQuat = Return component's quat (World)
 
 *** 
 
-* GetTossOriginRelativeTransform = 
-* GetTossOriginRelativeLocation = 
-* GetTossOriginRelativeRotation = 
-* GetTossOriginRelativeQuat = 
+* ![Icon_Transform](https://github.com/Klian326/UnrealDocResources/assets/48155922/913d43cb-a500-4f31-8ff2-e166930b038b) GetTossOriginRelativeTransform = Return component's relative transform (Actor)
+* ![Icon_Vector](https://github.com/Klian326/UnrealDocResources/assets/48155922/33654158-b193-46c8-bccb-c6c97b127bbc) GetTossOriginRelativeLocation = Return component's relative location (Actor)
+* ![Icon_Rotator](https://github.com/Klian326/UnrealDocResources/assets/48155922/06872ff9-dae8-4ff9-b877-734b34d30c7b) GetTossOriginRelativeRotation = Return component's relative rotation (Actor)
+* ![Icon_Struct](https://github.com/Klian326/-Public-VRPhysicsBrawl/assets/48155922/bad91a16-e7ba-48ba-a37d-26df9e7cb173) GetTossOriginRelativeQuat = Return component's relative quat (Actor)
 
 *** 
 
-* GetTossOriginForwardVector = 
-* GetTossOriginRightVector = 
-* GetTossOriginUpVector = 
+* ![Icon_Vector](https://github.com/Klian326/UnrealDocResources/assets/48155922/33654158-b193-46c8-bccb-c6c97b127bbc) GetTossOriginForwardVector = Return component's forward vector (World)
+* ![Icon_Vector](https://github.com/Klian326/UnrealDocResources/assets/48155922/33654158-b193-46c8-bccb-c6c97b127bbc) GetTossOriginRightVector = Return component's right vector (World)
+* ![Icon_Vector](https://github.com/Klian326/UnrealDocResources/assets/48155922/33654158-b193-46c8-bccb-c6c97b127bbc) GetTossOriginUpVector = Return component's up vector (World)
 
 ## Properties
 
