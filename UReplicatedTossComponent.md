@@ -65,12 +65,35 @@ Any [USceneComponent](https://docs.unrealengine.com/5.1/en-US/API/Runtime/Engine
 
 ![image](https://github.com/Klian326/-Public-ReplicatedToss/assets/48155922/93d56ec0-8c33-4ade-8143-1f7d45141e80)
 
-* PrevisionParams = Customizable prevision parameters. This property is exposed to blueprint allowing easier customizations for different classes
-* SimpleDirection = Direction in which the simple prevision should take place. This is ineffective if bUseGoalLocation is enabled
-* bUseGoalLocation = Should use a specific world location to run the trajectory prevision? (Advanced)
-* GoalLocation = Target World Location
-* ForceMulti = Force Multiplier to use for prevision. Usually this is used as an input by the player to regulate the toss force
+Inputs:
+* ![Icon_Struct](https://github.com/Klian326/-Public-VRPhysicsBrawl/assets/48155922/bad91a16-e7ba-48ba-a37d-26df9e7cb173) PrevisionParams = Customizable prevision parameters. This property is exposed to blueprint allowing easier customizations for different classes
+* ![Icon_Vector](https://github.com/Klian326/UnrealDocResources/assets/48155922/33654158-b193-46c8-bccb-c6c97b127bbc) SimpleDirection = Direction in which the simple prevision should take place. This is ineffective if bUseGoalLocation is enabled
+* ![Icon_Bool](https://github.com/Klian326/-Public-VRPhysicsBrawl/assets/48155922/e01833b4-e61e-46cc-925f-050b7dc798e7) bUseGoalLocation = Should use a specific world location to run the trajectory prevision? (Advanced)
+* ![Icon_Vector](https://github.com/Klian326/UnrealDocResources/assets/48155922/33654158-b193-46c8-bccb-c6c97b127bbc) GoalLocation = Target World Location
+* ![Icon_Float](https://github.com/Klian326/-Public-VRPhysicsBrawl/assets/48155922/594a34a8-a22c-41ee-b735-008ad1d199f9) ForceMulti = Force Multiplier to use for prevision. Usually this is used as an input by the player to regulate the toss force
 
-* TossForceResult = Return how much force should be applied if prevision is valid
+Outputs:
+* ![Icon_Vector](https://github.com/Klian326/UnrealDocResources/assets/48155922/33654158-b193-46c8-bccb-c6c97b127bbc) TossForceResult = Return how much force should be applied if prevision is valid
+* ![Icon_Bool](https://github.com/Klian326/-Public-VRPhysicsBrawl/assets/48155922/e01833b4-e61e-46cc-925f-050b7dc798e7) ReturnValue = Prevision is currently valid
+### Toss Actor / Spawn and Toss Actor
 
+These two functions are used to toss an existing actor, or spawn and toss a specified actor class of any kind.
+
+![image](https://github.com/Klian326/-Public-ReplicatedToss/assets/48155922/27fd82a3-0871-456b-b78e-202b432bde81)
+
+* Make sure the root component is a [UPrimitiveComponent](https://docs.unrealengine.com/5.1/en-US/API/Runtime/Engine/Components/UPrimitiveComponent/)with collisions.
+
+* [Multiplayer] Make sure the target class to toss has "bReplicates" and "ReplicateMovement" enabled.
+
+![image](https://github.com/Klian326/-Public-ReplicatedToss/assets/48155922/437637fc-3fd4-4a4f-8bc5-31ce4a7bf645)
+
+### Get Aim Trail
+
+Return a pointer to current Aim Trail Niagara System Instance
+
+![image](https://github.com/Klian326/-Public-ReplicatedToss/assets/48155922/3b4abbbf-86f4-4bf7-83c3-f76274ce3ff7)
+
+## Assignables
+
+![image](https://github.com/Klian326/-Public-ReplicatedToss/assets/48155922/c301c53a-6323-42a9-9527-590507c390e7)
 
