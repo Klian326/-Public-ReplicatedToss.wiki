@@ -52,5 +52,9 @@ Any [USceneComponent](https://docs.unrealengine.com/5.1/en-US/API/Runtime/Engine
 
 ## Functions
 
-### Pure functions
+### High Arch
 
+![image](https://github.com/Klian326/-Public-ReplicatedToss/assets/48155922/7625ef0e-a008-4afc-9eda-deebdcab6f64)
+
+* ![Icon_Bool](https://github.com/Klian326/-Public-VRPhysicsBrawl/assets/48155922/e01833b4-e61e-46cc-925f-050b7dc798e7) IsUsingHighArch = Return true if the component is using an arch prevision
+* v͟o͟i͟d͟ UseHighArch = Set what this system should use as prevision trajectory, linear or arch
