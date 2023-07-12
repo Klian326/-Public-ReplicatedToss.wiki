@@ -58,3 +58,19 @@ Any [USceneComponent](https://docs.unrealengine.com/5.1/en-US/API/Runtime/Engine
 
 * ![Icon_Bool](https://github.com/Klian326/-Public-VRPhysicsBrawl/assets/48155922/e01833b4-e61e-46cc-925f-050b7dc798e7) IsUsingHighArch = Return true if the component is using an arch prevision
 * v͟o͟i͟d͟ UseHighArch = Set what this system should use as prevision trajectory, linear or arch
+
+### Trace Prevision Trajectory
+
+[Tick Function] Used for prevision, should be set on tick without any check since it's already optimized for replication
+
+![image](https://github.com/Klian326/-Public-ReplicatedToss/assets/48155922/93d56ec0-8c33-4ade-8143-1f7d45141e80)
+
+* PrevisionParams = Customizable prevision parameters. This property is exposed to blueprint allowing easier customizations for different classes
+* SimpleDirection = Direction in which the simple prevision should take place. This is ineffective if bUseGoalLocation is enabled
+* bUseGoalLocation = Should use a specific world location to run the trajectory prevision? (Advanced)
+* GoalLocation = Target World Location
+* ForceMulti = Force Multiplier to use for prevision. Usually this is used as an input by the player to regulate the toss force
+
+* TossForceResult = Return how much force should be applied if prevision is valid
+
+
