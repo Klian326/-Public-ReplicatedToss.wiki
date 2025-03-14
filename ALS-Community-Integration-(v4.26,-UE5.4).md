@@ -276,3 +276,85 @@ To properly synchronize the throwing animations with the character’s actions, 
 * Assign the value of "Is Active" from the event.
 
 ![image](https://github.com/user-attachments/assets/b834b2a6-0a60-48e7-a718-6391c6088483)
+
+## Creating an Animation Montage for the Toss Animation
+To utilize the "Toss" animation in your project, you need to create an Animation Montage within Unreal Engine. An Animation Montage allows you to combine and control animations for your character in a flexible way.
+
+**Locate Your Animation Sequence**
+In the Content Browser, navigate to the folder where your animation sequence is stored. In this case, the animation sequence is named Anim_Replicated_Toss_Tossorande_Release_Low_01, as shown in the image below.
+
+**Create the Animation Montage ** 
+* Right-click on the animation sequence (Anim_Replicated_Toss_Tossorande_Release_Low_01).  
+* From the context menu, hover over the Create option to expand it.  
+* Select Create AnimMontage from the submenu, as highlighted in the image.
+
+You can now use this Animation Montage in your character's Animation Blueprint to trigger the "Toss" animation during gameplay.
+
+![image](https://github.com/user-attachments/assets/057d6ecb-8e6c-43f2-b937-721c8f05fcfc)
+
+**Creating a New Animation Slot in the Animation Montage**
+To customize the Animation Montage for the "Toss" animation, you need to create a new animation slot. Follow these steps to add a new slot, as shown in the attached image:
+
+**1. Open the Animation Montage Editor**
+
+Ensure the Animation Montage (AnimMontage_ReplicatedToss_Tossorande_Release_Low_01_ALS) is open in the Animation Montage Editor.
+
+**2. Create a New Animation Slot**
+
+* In the Details panel on the right, locate the Anim Slot Manager section.  
+* Click the + button next to Add Slot to create a new slot.  
+* Name the new slot TossLayer, as highlighted in the image.
+* Assign the newly created "TossLayer" to the AnimMontage.
+
+![image](https://github.com/user-attachments/assets/dbd4f54c-feeb-4872-a7cb-5c93216bd1c6)
+
+![image](https://github.com/user-attachments/assets/59c83b22-3ec5-43e4-9eef-40fbff1dad9d)
+
+**3. Steps to Add the Animation Layer**
+* Navigate to the Anim Graph inside ALS_AnimBP (or the custom Animation BP used in the project).
+* The add a "Slot" node.
+* Set the Slot Name to "TossLayer".
+
+> This allows ALS and the throwing system to work without conflicts.
+
+The "Slot" node (highlighted in the image) is set to "TossLayer" inside "DefaultGroup". This slot ensures that throwing animations can be played dynamically through animation montages.
+
+![image](https://github.com/user-attachments/assets/d0c1d3ed-a3a4-4075-ab0c-7f0c6d70de73)
+
+## **Replicating the Throwing Animation Across All Clients**  
+
+To ensure that the **throwing animation** is played on **all clients in a multiplayer environment**, it is necessary to execute the animation montage using a **custom event set to "Executes On All"**. This guarantees that the animation remains synchronized across all players.
+
+---
+
+### **Why Do We Need a Custom Event for Animation?**  
+- The **OnReplicatedTossActive** event is automatically executed **on the server** because it is tied to the **Replicated Toss Component**.  
+- If we directly call `Play Montage` from this event, **only the server** will play the animation, meaning clients won’t see it.  
+- To fix this, we use a **custom event (`PlayTossMontageAll`)**, which is set to `"Executes On All"`. This tells every client to **play the animation locally**.
+
+---
+
+**Executing the Animation on All Clients**
+- A **Branch node** checks if the animation should be played.
+- If `false` (released), the custom event **PlayTossMontageAll** is called.
+- This event is marked as `"Executes On All"`, meaning **every client will receive the signal** to play the animation locally.
+- Inside this event, the `Play Montage` node executes the actual animation.
+
+**Adding a Delay for Animation Accuracy**
+- A **small delay (0.2s)** is introduced after the animation starts.
+- This improves credibility by ensuring the animation plays before the throwable object is spawned.
+
+**Spawning and Tossing the Object (Server-Side)**
+- The function **SpawnAndTossActor** is executed **on all clients**, but **only the server actually spawns the object**.
+- The **Replicated Toss Component** internally ensures that only the **server** creates the object and replicates its movement to all clients.
+
+---
+
+**Why This Setup Works for Multiplayer**
+✅ **Ensures Animation is Played on All Clients** – The custom event **PlayTossMontageAll** makes sure every player sees the animation, even if the action was triggered on the server.  
+✅ **Ensures Only the Server Spawns the Throwable Object** – The **Replicated Toss Component** internally prevents duplication, ensuring that only the server controls the throwable object’s replication.  
+✅ **Minimizes Network Load** – Instead of sending animation data over the network, each client **plays the animation locally**, reducing latency issues.  
+
+This setup guarantees that the throwing animation and object spawning **are properly synchronized in a multiplayer environment**.
+
+![image](https://github.com/user-attachments/assets/053ca853-0fc6-40fc-800a-1d3b9dada646)
