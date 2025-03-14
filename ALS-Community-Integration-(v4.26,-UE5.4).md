@@ -325,7 +325,19 @@ When adding the throwing animation layer via an **Animation Montage**, it is cru
 
 To solve this, we use the "**Layered Blend Per Bone**" node to isolate the upper body.
 
-![image](https://github.com/user-attachments/assets/c67a521e-49b4-42c3-8393-e62e31868dea)
+### Further Refining the Throw Animation Using an Additional "Layered Blend Per Bone"
+
+To make the throwing animation cleaner and more natural, especially when using a two-handed weapon system, we can add an extra Layered Blend Per Bone node to isolate the right arm. This ensures that the character's right arm (which often holds the primary weapon) is not affected by the throwing animation.
+
+**Why Isolating the Right Arm is Important?**
+
+Many games use a primary weapon in the right hand, so we don’t want the throw animation to interfere with its positioning.
+Without filtering the right arm, the throw animation may cause the weapon to move incorrectly, leading to unnatural movements.
+By isolating the right arm, the left hand performs the throw while the right arm maintains its original pose, ensuring a smoother transition.
+
+![image](https://github.com/user-attachments/assets/02851b6c-c26c-43c4-ae6c-f1df6a452c50)
+
+![image](https://github.com/user-attachments/assets/99c48616-b089-463d-b106-b1a87dc357fa)
 
 ## **Replicating the Throwing Animation Across All Clients**  
 
