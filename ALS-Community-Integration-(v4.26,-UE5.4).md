@@ -319,11 +319,13 @@ Ensure the Animation Montage (AnimMontage_ReplicatedToss_Tossorande_Release_Low_
 
 The "Slot" node (highlighted in the image) is set to "TossLayer" inside "DefaultGroup". This slot ensures that throwing animations can be played dynamically through animation montages.
 
-### Isolating the Upper Body for the Throw Animation Using "Layered Blend Per Bone"
+### Isolating the Left Arm for the Throw Animation Using "Layered Blend Per Bone"
 
-When adding the throwing animation layer via an **Animation Montage**, it is crucial to prevent it from affecting the lower body, especially when the character is running or moving. If not handled correctly, the animation montage could override the entire body movement, causing unnatural transitions.
+When adding the throwing animation layer via an **Animation Montage**, it is crucial to prevent it from affecting the rest of the body body, especially when the character is running or moving. If not handled correctly, the animation montage could override the entire body movement, causing unnatural transitions.
 
-To solve this, we use the "**Layered Blend Per Bone**" node to isolate the upper body.
+To solve this, we use the "**Layered Blend Per Bone**" node to isolate the left arm.
+
+![image](https://github.com/user-attachments/assets/8ea5a7ef-b842-4b7a-a627-2eeba6c9bdcd)
 
 ### Further Refining the Throw Animation Using an Additional "Layered Blend Per Bone"
 
@@ -335,9 +337,9 @@ Many games use a primary weapon in the right hand, so we don’t want the throw 
 Without filtering the right arm, the throw animation may cause the weapon to move incorrectly, leading to unnatural movements.
 By isolating the right arm, the left hand performs the throw while the right arm maintains its original pose, ensuring a smoother transition.
 
-![image](https://github.com/user-attachments/assets/02851b6c-c26c-43c4-ae6c-f1df6a452c50)
+![image](https://github.com/user-attachments/assets/a1b0009d-b38b-433e-84d8-18f1d0e0aad0)
 
-![image](https://github.com/user-attachments/assets/99c48616-b089-463d-b106-b1a87dc357fa)
+![image](https://github.com/user-attachments/assets/32abf070-2d58-4c6e-9cb4-3d2e973ebb14)
 
 ## **Replicating the Throwing Animation Across All Clients**  
 
