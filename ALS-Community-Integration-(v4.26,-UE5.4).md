@@ -26,8 +26,6 @@ The "Replicated Toss" plugin enables networked, physics-based throwing mechanics
 
 To create a throwable object using **Replicated Toss**, you can use **any actor class** as long as its **root component supports physics simulation**. This ensures that the object behaves correctly when thrown and interacts properly with the game world.
 
-### Steps to Create a Throwable Object:
-
 1. **Create a New Blueprint Class:**
    - Open the **Content Browser** in Unreal Engine.
    - Click **Add New > Blueprint Class**.
