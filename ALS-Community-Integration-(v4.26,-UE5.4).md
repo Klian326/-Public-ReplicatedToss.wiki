@@ -351,10 +351,13 @@ To ensure that the **throwing animation** is played on **all clients in a multip
 ---
 
 **Why This Setup Works for Multiplayer**
+
 ✅ **Ensures Animation is Played on All Clients** – The custom event **PlayTossMontageAll** makes sure every player sees the animation, even if the action was triggered on the server.  
 ✅ **Ensures Only the Server Spawns the Throwable Object** – The **Replicated Toss Component** internally prevents duplication, ensuring that only the server controls the throwable object’s replication.  
 ✅ **Minimizes Network Load** – Instead of sending animation data over the network, each client **plays the animation locally**, reducing latency issues.  
 
 This setup guarantees that the throwing animation and object spawning **are properly synchronized in a multiplayer environment**.
 
-![image](https://github.com/user-attachments/assets/053ca853-0fc6-40fc-800a-1d3b9dada646)
+![image](https://github.com/user-attachments/assets/a79ad34a-3180-479b-a513-681dad3e45f2)
+
+> To prevent the throwing animation from playing when the toss prediction is invalid, the system includes a boolean check before executing the animation. This ensures that the throw trajectory has been successfully calculated before the animation is triggered.
