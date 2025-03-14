@@ -319,7 +319,13 @@ Ensure the Animation Montage (AnimMontage_ReplicatedToss_Tossorande_Release_Low_
 
 The "Slot" node (highlighted in the image) is set to "TossLayer" inside "DefaultGroup". This slot ensures that throwing animations can be played dynamically through animation montages.
 
-![image](https://github.com/user-attachments/assets/d0c1d3ed-a3a4-4075-ab0c-7f0c6d70de73)
+### Isolating the Upper Body for the Throw Animation Using "Layered Blend Per Bone"
+
+When adding the throwing animation layer via an **Animation Montage**, it is crucial to prevent it from affecting the lower body, especially when the character is running or moving. If not handled correctly, the animation montage could override the entire body movement, causing unnatural transitions.
+
+To solve this, we use the "**Layered Blend Per Bone**" node to isolate the upper body.
+
+![image](https://github.com/user-attachments/assets/c67a521e-49b4-42c3-8393-e62e31868dea)
 
 ## **Replicating the Throwing Animation Across All Clients**  
 
