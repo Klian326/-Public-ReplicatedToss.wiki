@@ -181,3 +181,98 @@ This setup ensures a **smooth and intuitive throwing mechanic**, where players g
 
 ![image](https://github.com/user-attachments/assets/9ee78898-843f-400c-85b7-2dbd51cbee7a)
 ![image](https://github.com/user-attachments/assets/bf63beec-f217-4d1e-bc7a-3d782abc87bf)
+
+## **Modifying the Animation Blueprint for Throwing Mechanics**
+
+To properly animate the **left hand throwing motion** when using the **Replicated Toss System**, we need to modify the **Animation Blueprint (AnimBP)** of the character. This ensures that the character transitions smoothly from the **idle stance** to the **throw preparation** and finally to the **throwing action**.
+
+---
+
+### **Step 1: Creating a New State Machine for Throwing**
+The throwing animation should be **controlled separately** to avoid interfering with ALS's existing locomotion system. To achieve this, we will create a **new State Machine** inside the **Animation Blueprint**.
+
+1. **Open the Character's Animation Blueprint** (`ALS_AnimBP` or equivalent).
+2. **In the AnimGraph**, add a new **State Machine** (e.g., name it `"Tossing"`).
+3. **Inside the State Machine**, define the **necessary states** for the throwing action:
+   - **EnterToss** → The initial transition state when the player starts aiming.
+   - **HoldToss** → The state where the character holds the object and aims the throw.
+
+**Why a Separate State Machine?**
+- The throwing motion needs to be **independent of movement animations**, allowing the player to aim freely.
+- It ensures **smooth transitions** between different phases of the throw.
+- The logic remains **modular**, making it easier to integrate with ALS.
+
+The transition between EnterToss and HoldToss ensures that the character smoothly moves from the initial throwing stance to a stable holding position before the throw is executed.
+
+![image](https://github.com/user-attachments/assets/1b2b38b3-7df7-4595-9ba9-75d1a7b034c7)
+
+**Transition Logic**
+* The transition occurs automatically once the EnterToss animation is almost finished.
+* This is controlled using the remaining animation time of the EnterToss state.
+* If the remaining time is less than 0.1 seconds, the system allows the transition to HoldToss.
+
+![image](https://github.com/user-attachments/assets/850e2aff-ece4-404a-87db-3c366d9fde5d)
+
+Now that the State Machine for the throwing mechanic is set up, we need to assign the correct animation sequences for each state to ensure smooth and realistic character movement.
+
+![image](https://github.com/user-attachments/assets/31aacf70-f07b-42e9-a132-7c2c72e9b8b7)
+
+The Replicated Toss plugin is designed for Unreal Engine 5, meaning that the animations included in the plugin may use a different skeleton than the one used in your project. Since ALS (Advanced Locomotion System) and many projects **still use the UE4 Mannequin skeleton**, it is necessary to convert the animations to match the correct skeletal system.
+
+![image](https://github.com/user-attachments/assets/02709f6b-1fa2-40f4-9f87-1cbe0833f446)
+![image](https://github.com/user-attachments/assets/3709980e-1eb1-46f2-843e-3c7a095c639a)
+
+### **Step 2: Blending the Tossing Animations with ALS** 
+
+Once the **State Machine** for the throwing animation is complete, the next step is to properly integrate it with the **ALS base animation system**. Since ALS handles locomotion and movement dynamically, we need to **blend** our tossing animations in a way that **isolates only the upper body**, ensuring that the lower body and other movement mechanics remain intact.
+
+**1. Creating an Animation Cache for Blending**  
+Before using blending nodes, we must **cache** the original ALS animations. This allows us to **re-use the base animation** while applying modifications for the throwing mechanic.  
+
+- **Add a "Use Cached Pose" node**, storing the **ALS base pose** (in this case, labeled `MasterCached`).  
+- This cached pose will be used as the **base layer** for blending.  
+
+**2. Using "Layered Blend Per Bone" to Isolate the Left Arm Movement**  
+To ensure that the tossing animation **only affects the left arm**, we use the **Layered Blend Per Bone** node.  
+
+- The **Base Pose** is set to the **cached ALS animation (`MasterCached`)**.  
+- The **Blend Poses 0** input connects to the **Tossing State Machine**, which contains the throwing animations.  
+- The **Blend Weight** is set to **1.0**, meaning the tossing animation fully affects the specified area.  
+- We need to define a **Bone Filter** so that **only the left arm movement is replaced**:  
+  - The target bone for filtering is **`clavicle_l`** (the left clavicle).  
+  - This ensures that the **left arm plays the tossing animation while the rest of the body follows ALS movements**.  
+
+![image](https://github.com/user-attachments/assets/93c86f8b-a40f-4d99-b0c3-191cacf6b7cb)
+
+**3. Using "Blend Poses by Bool" to Activate Tossing Animations**  
+The throwing animations should only play **when the player is actually throwing**. To control this, we use the **Blend Poses by Bool** node.  
+
+- **True Pose**: Connects to the **output of the Layered Blend Per Bone**, ensuring that tossing animations are active when needed.  
+- **False Pose**: Connects to the **default cached ALS animation (`MasterCached`)**, keeping standard locomotion when not throwing.  
+- **Active Value**: Controlled by a **Boolean variable** (`Is Tossing`), which determines if the throw animation should play.  
+
+> **Important:**  
+> - A new **Boolean variable (`Is Tossing`)** must be created in the **Animation Blueprint**.  
+> - This variable will be **set and updated by gameplay logic**, which will be explained in detail in a later section of this guide.  
+
+![image](https://github.com/user-attachments/assets/ddd13dca-f5ba-4538-b94e-dfc2ebcc1936)
+
+**Final Outcome**  
+- When `Is Tossing = false`, the character moves normally with ALS locomotion.  
+- When `Is Tossing = true`, the left arm transitions into the throwing animation, while the rest of the body **remains fully controlled by ALS**.  
+- The **throwing animation is smoothly blended**, ensuring that movement and interactions feel natural.  
+
+This setup ensures that the **throwing system integrates seamlessly** with ALS, allowing for dynamic movement while preserving accurate and responsive throwing mechanics.
+
+---
+
+To properly synchronize the throwing animations with the character’s actions, we need to establish a connection between the ALS Character Blueprint (ALS_CharacterBP) and the Animation Blueprint (ALS_AnimBP). This ensures that when the player starts aiming a throw, the animation system is updated accordingly.
+
+* Retrieve the Skeletal Mesh Component of the character by using the "Mesh" variable.
+* Use the "Get Anim Instance" node to obtain the currently active Animation Blueprint.
+* Cast it to ALS_AnimBP (or the custom Animation Blueprint used for your ALS character).
+* This allows us to access and modify the animation variables.
+* Once the cast is successful, set the "Is Tossing" variable in the Animation Blueprint.
+* Assign the value of "Is Active" from the event.
+
+![image](https://github.com/user-attachments/assets/b834b2a6-0a60-48e7-a718-6391c6088483)
