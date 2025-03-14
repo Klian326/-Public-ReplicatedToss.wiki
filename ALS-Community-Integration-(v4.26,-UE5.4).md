@@ -91,3 +91,49 @@ The Toss Origin can be any component inside the ALS character, not just the skel
 
 For more precision, you might want to use a static Scene Component as the Toss Origin instead of directly referencing the skeletal mesh. This avoids animation-driven variations and ensures a stable throw point.
 
+## **Using the Replicated Toss Component for Throw Prediction**
+
+The **Replicated Toss Component** provides a powerful function for **predicting the trajectory of a throw**, helping players aim more effectively before launching an object. This is particularly useful for multiplayer games, where predicting the correct landing position can improve gameplay precision.
+
+---
+
+### **1. Finding the Target Point Using a Line Trace**
+To determine **where the player is aiming**, we perform a **line trace** from the camera's perspective. This is done as follows:
+
+1. **Get the Player’s Camera Location and Rotation:**
+   - Use `Get Player Camera Manager` to retrieve the **camera position and direction**.
+   - Extract **Camera Location** and **Camera Rotation**.
+
+2. **Perform a Line Trace for Objects:**
+   - Use `Line Trace For Objects` to cast a ray from the **camera position** in the **camera’s forward direction**.
+   - Set up the **trace distance** to ensure it extends far enough to detect surfaces in the environment.
+   - Specify the **object types** that should be detected (e.g., world static, physics objects).
+   - If the trace **hits** an object, retrieve the **Impact Location**.
+
+![image](https://github.com/user-attachments/assets/87af6e0a-0c26-4191-b6a7-4de16bd2ad2a)
+
+### **2. Using the "Trace Prevision Trajectory" Function**
+Once we have the **target location** from the line trace, we use the **Trace Prevision Trajectory** function of the **Replicated Toss Component** to calculate the best possible throw.
+
+1. **Call the `Trace Prevision Trajectory` Function:**
+   - Set the **Target** to the **Replicated Toss Component**.
+   - Check the **"Use Goal Location"** option.
+   - Use the **Impact Location** from the line trace as the **Goal Location**.
+   - Adjust the **Force Multiplier** as needed to fine-tune the throwing power.
+
+2. **What This Function Does:**
+   - It calculates the necessary force needed to launch an object toward the **goal location**.
+   - The last **computed force** will be stored inside the **Replicated Toss Component** for later use when actually throwing the object.
+   - It helps visualize where the object will land **before throwing**, which is ideal for precision-based gameplay.
+
+![image](https://github.com/user-attachments/assets/38244cf7-e939-4c7d-8e93-eab4b85faf45)
+
+### **3. Implementing in the Character’s Tick Event**
+Since the **player’s aim and surroundings constantly change**, this logic should be executed on every frame:
+
+- Add the **Trace and Prediction logic inside the Event Tick** of the **player character**.
+- This ensures **real-time updates** as the player moves the camera and changes their target.
+
+### **Summary**
+By combining **a simple line trace to find the target point** and the **Trace Prevision Trajectory** function, we can dynamically **calculate and store the necessary throw force**. This results in a **smooth and accurate throwing system** where the player always knows where the object will land before throwing.
+
