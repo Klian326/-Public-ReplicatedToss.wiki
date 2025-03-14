@@ -358,6 +358,6 @@ To ensure that the **throwing animation** is played on **all clients in a multip
 
 This setup guarantees that the throwing animation and object spawning **are properly synchronized in a multiplayer environment**.
 
-![image](https://github.com/user-attachments/assets/a79ad34a-3180-479b-a513-681dad3e45f2)
+![image](https://github.com/user-attachments/assets/bf21b694-4970-462e-838a-8616c825a244)
 
 > To prevent the throwing animation from playing when the toss prediction is invalid, the system includes a boolean check before executing the animation. This ensures that the throw trajectory has been successfully calculated before the animation is triggered.
