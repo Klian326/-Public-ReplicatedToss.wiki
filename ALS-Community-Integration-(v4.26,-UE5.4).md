@@ -169,7 +169,7 @@ The **Replicated Toss System** is activated and controlled using a button press 
 - The **"On Replicated Toss Active"** delegate is triggered again, but this time with `IsActive = false`.
 - A **Branch** checks whether the toss system was active.
   - If `false`, it retrieves the **last valid predicted force** using the `Get Last Valid Prevision Force` function.
-  - The system then calls `Spawn and Toss Actor`, spawning the throwable object (`BP_ThrowableC`) and applying the **computed throw force**.
+  - The system then calls `Spawn and Toss Actor`, spawning the throwable object (`BP_ThrowableObject`) and applying the **computed throw force**.
 
 ---
 
