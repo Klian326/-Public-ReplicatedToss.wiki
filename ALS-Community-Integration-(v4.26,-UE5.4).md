@@ -168,7 +168,7 @@ The **Replicated Toss System** is activated and controlled using a button press 
 - When the player **releases "G"**, the `Deactivate` function is called, turning off the trajectory preview.
 - The **"On Replicated Toss Active"** delegate is triggered again, but this time with `IsActive = false`.
 - A **Branch** checks whether the toss system was active.
-  - If `true`, it retrieves the **last valid predicted force** using the `Get Last Valid Prevision Force` function.
+  - If `false`, it retrieves the **last valid predicted force** using the `Get Last Valid Prevision Force` function.
   - The system then calls `Spawn and Toss Actor`, spawning the throwable object (`BP_ThrowableC`) and applying the **computed throw force**.
 
 ---
