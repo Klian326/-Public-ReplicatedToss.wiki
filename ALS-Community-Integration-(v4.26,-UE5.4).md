@@ -95,6 +95,8 @@ For more precision, you might want to use a static Scene Component as the Toss O
 
 The **Replicated Toss Component** provides a powerful function for **predicting the trajectory of a throw**, helping players aim more effectively before launching an object. This is particularly useful for multiplayer games, where predicting the correct landing position can improve gameplay precision.
 
+By combining **a simple line trace to find the target point** and the **Trace Prevision Trajectory** function, we can dynamically **calculate and store the necessary throw force**. This results in a **smooth and accurate throwing system** where the player always knows where the object will land before throwing.
+
 ---
 
 ### **1. Finding the Target Point Using a Line Trace**
@@ -134,6 +136,48 @@ Since the **player’s aim and surroundings constantly change**, this logic shou
 - Add the **Trace and Prediction logic inside the Event Tick** of the **player character**.
 - This ensures **real-time updates** as the player moves the camera and changes their target.
 
-### **Summary**
-By combining **a simple line trace to find the target point** and the **Trace Prevision Trajectory** function, we can dynamically **calculate and store the necessary throw force**. This results in a **smooth and accurate throwing system** where the player always knows where the object will land before throwing.
+## **Activating and Using the Replicated Toss System with a Button Press**
 
+The **Replicated Toss System** is activated and controlled using a button press (in this case, the **"G" key**). The system works in two main phases:
+
+1. **Holding the Button ("G" Key Pressed)**
+   - Activates the **Replicated Toss Component**.
+   - Enables the **trajectory prediction system**, making the projected throw path visible to the player.
+   - Triggers the **"On Replicated Toss Active"** delegate with `IsActive = true`.
+
+2. **Releasing the Button ("G" Key Released)**
+   - Deactivates the **Replicated Toss Component**.
+   - Stops the trajectory preview.
+   - Triggers the **"On Replicated Toss Active"** delegate with `IsActive = false`.
+   - **Spawns and throws** the object using the previously computed force.
+
+---
+
+### **Step-by-Step Breakdown of the System**
+
+**1. Pressing the "G" Key (Starting the Toss Prediction)**
+- The event **"G Pressed"** calls the `Activate` function on the **Replicated Toss Component**.
+- This enables the system and **reveals the trajectory prediction** using the previously set parameters.
+- The component also **fires the delegate event `OnReplicatedTossActive` with `IsActive = true`**, which informs the system that toss previewing has started.
+
+**2. Holding "G" (Active Toss Prediction)**
+- While the player keeps **"G" pressed**, the component **continuously updates the predicted trajectory**.
+- The **force calculation updates dynamically**, ensuring the object will land exactly where expected.
+
+**3. Releasing the "G" Key (Throwing the Object)**
+- When the player **releases "G"**, the `Deactivate` function is called, turning off the trajectory preview.
+- The **"On Replicated Toss Active"** delegate is triggered again, but this time with `IsActive = false`.
+- A **Branch** checks whether the toss system was active.
+  - If `true`, it retrieves the **last valid predicted force** using the `Get Last Valid Prevision Force` function.
+  - The system then calls `Spawn and Toss Actor`, spawning the throwable object (`BP_ThrowableC`) and applying the **computed throw force**.
+
+---
+
+**Final Outcome**
+- The player **presses "G"** → sees the trajectory preview.
+- The player **releases "G"** → the object is spawned and thrown using the calculated force.
+
+This setup ensures a **smooth and intuitive throwing mechanic**, where players get **real-time visual feedback** before committing to a throw.
+
+![image](https://github.com/user-attachments/assets/9ee78898-843f-400c-85b7-2dbd51cbee7a)
+![image](https://github.com/user-attachments/assets/bf63beec-f217-4d1e-bc7a-3d782abc87bf)
