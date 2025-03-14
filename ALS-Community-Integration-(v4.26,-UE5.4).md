@@ -76,18 +76,18 @@ To integrate **Replicated Toss** into the **ALS character**, we need to modify t
 
 ### **Choosing the Toss Origin Component**
 
-The Toss Origin can be any component inside the ALS character, not just the skeletal mesh. While using the right hand socket (hand_r) is a common choice, it may not always be the best option because animations can shift the socket position during runtime, leading to inconsistencies in throw trajectories.
+The Toss Origin can be any component inside the ALS character, not just the skeletal mesh. While using the left hand socket (hand_l) is a common choice, it may not always be the best option because animations can shift the socket position during runtime, leading to inconsistencies in throw trajectories.
 
 1. **Set the Toss Origin:**
    - The **Toss Origin** determines from where the object will be thrown.
-   - In this case, we will use the **right hand** of the character model as the origin.
+   - In this case, we will use the **left hand** of the character model as the origin.
    - To do this:
      - Find the Event BeginPlay node (or create one if it doesn't exist).
      - Add the "Set Toss Origin" function for the Replicated Toss Component.
      - Specify the Origin Component.
-     - Set the Origin Socket Name (`hand_r` in this case).
+     - Set the Origin Socket Name (`hand_l` in this case).
 
-![image](https://github.com/user-attachments/assets/fed684be-a36d-471a-a45c-71a90ef49259)
+![image](https://github.com/user-attachments/assets/7971711d-a8f6-41b8-a254-e19b04fc3968)
 
 For more precision, you might want to use a static Scene Component as the Toss Origin instead of directly referencing the skeletal mesh. This avoids animation-driven variations and ensures a stable throw point.
 
