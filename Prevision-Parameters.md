@@ -57,8 +57,9 @@ The **Prevision Parameters** in the **Replicated Toss Component** define how the
 - If the thrown object would take **too long to reach its target** due to low force or high resistance, the system **limits the prediction range** based on this value.
 
 ### **12. Sim Frequency**
-- Controls how **frequently** the trajectory is updated during prediction.
-- Higher values make the simulation **more accurate** but can increase performance cost.
+- Controls how many **simulation steps per second** `PredictProjectilePath` uses (how dense the predicted point list is).
+- It does **not** control how often prediction runs — that is your Blueprint Tick calling `TracePrevisionTrajectory`.
+- Higher values make the arc smoother / more accurate but cost more per tick.
 
 ### **13. Draw Debug**
 - Enables a **debug visualization** of the **predicted trajectory**.

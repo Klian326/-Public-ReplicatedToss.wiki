@@ -281,10 +281,10 @@ To properly synchronize the throwing animations with the character’s actions, 
 To utilize the "Toss" animation in your project, you need to create an Animation Montage within Unreal Engine. An Animation Montage allows you to combine and control animations for your character in a flexible way.
 
 **Locate Your Animation Sequence**
-In the Content Browser, navigate to the folder where your animation sequence is stored. In this case, the animation sequence is named Anim_Replicated_Toss_Tossorande_Release_Low_01, as shown in the image below.
+In the Content Browser, navigate to the folder where your animation sequence is stored. In this case, the animation sequence is named `Anim_ReplicatedToss_TossGrenade_Release_Low_01`, as shown in the image below.
 
 **Create the Animation Montage ** 
-* Right-click on the animation sequence (Anim_Replicated_Toss_Tossorande_Release_Low_01).  
+* Right-click on the animation sequence (`Anim_ReplicatedToss_TossGrenade_Release_Low_01`).  
 * From the context menu, hover over the Create option to expand it.  
 * Select Create AnimMontage from the submenu, as highlighted in the image.
 
@@ -348,9 +348,9 @@ To ensure that the **throwing animation** is played on **all clients in a multip
 ---
 
 ### **Why Do We Need a Custom Event for Animation?**  
-- The **OnReplicatedTossActive** event is automatically executed **on the server** because it is tied to the **Replicated Toss Component**.  
-- If we directly call `Play Montage` from this event, **only the server** will play the animation, meaning clients won’t see it.  
-- To fix this, we use a **custom event (`PlayTossMontageAll`)**, which is set to `"Executes On All"`. This tells every client to **play the animation locally**.
+- **OnReplicatedTossActive** is a regular multicast delegate. Authority broadcasts it locally; remote machines receive it via `OnRep` when `ReplicatedTossEnabled` changes. It is **not** server-only.
+- Binding Play Montage on that event on each machine is enough if every instance runs the same Event Graph.
+- The example still uses a custom event (`PlayTossMontageAll`) set to `"Executes On All"` so the release montage is explicit on every client even if the bind path differs. That pattern remains valid.
 
 ---
 

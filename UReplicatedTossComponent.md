@@ -8,6 +8,19 @@ This component contains all the logics needed. It's fully replicated and optimiz
 
 ***
 
+## Requirements
+
+* Call **SetTossOrigin** before using prevision or toss (BeginPlay is fine). Any `USceneComponent`, optional socket.
+* The owner needs an **Instigator** (usually the owning Pawn). Without it, `TracePrevisionTrajectory` returns false.
+* Call **Activate** before ticking prevision. **Deactivate** stops the trail and clears validity.
+* Dedicated server does **not** run prevision (no local aim). Listen-server host and clients do.
+* Custom Niagara trails must expose a vector array user parameter named **`User.PointArray`** (the shipped `NS_ReplicatedToss_TossArch` already does).
+* Tossed actors: root must be a `UPrimitiveComponent`; for multiplayer also **Replicates** + **Replicate Movement**.
+
+`TracePrevisionTrajectory` is meant to be called on Tick while the component is active. It still needs origin + instigator + Activate (it is not a no-check magic node).
+
+***
+
 ## Toss Origin
 
 In order to correctly work, this variable MUST be set, preferably during BeginPlay event.
@@ -62,7 +75,7 @@ Any [USceneComponent](https://docs.unrealengine.com/5.1/en-US/API/Runtime/Engine
 ![image](https://github.com/Klian326/-Public-ReplicatedToss/assets/48155922/7625ef0e-a008-4afc-9eda-deebdcab6f64)
 
 * ![Icon_Bool](https://github.com/Klian326/-Public-VRPhysicsBrawl/assets/48155922/e01833b4-e61e-46cc-925f-050b7dc798e7) **IsUsingHighArch** = Return true if the component is using an arch prevision
-* v͟o͟i͟d͟ **UseHighArch** = Set what this system should use as prevision trajectory, linear or arch
+* v͟o͟i͟d͟ **UseHighArch** = Set what this system should use as prevision trajectory, linear or arch. **Local only** (not replicated). Each pawn should set it on its own instance.
 
 ### Trace Prevision Trajectory
 
@@ -75,7 +88,7 @@ Inputs:
 * ![Icon_Vector](https://github.com/Klian326/UnrealDocResources/assets/48155922/33654158-b193-46c8-bccb-c6c97b127bbc) **SimpleDirection** = Direction in which the simple prevision should take place. This is ineffective if bUseGoalLocation is enabled
 * ![Icon_Bool](https://github.com/Klian326/-Public-VRPhysicsBrawl/assets/48155922/e01833b4-e61e-46cc-925f-050b7dc798e7) **bUseGoalLocation** = Should use a specific world location to run the trajectory prevision? (Advanced)
 * ![Icon_Vector](https://github.com/Klian326/UnrealDocResources/assets/48155922/33654158-b193-46c8-bccb-c6c97b127bbc) **GoalLocation** = Target World Location
-* ![Icon_Float](https://github.com/Klian326/-Public-VRPhysicsBrawl/assets/48155922/594a34a8-a22c-41ee-b735-008ad1d199f9) **ForceMulti** = Force Multiplier to use for prevision. Usually this is used as an input by the player to regulate the toss force
+* ![Icon_Float](https://github.com/Klian326/-Public-VRPhysicsBrawl/assets/48155922/594a34a8-a22c-41ee-b735-008ad1d199f9) **ForceMulti** = Force Multiplier to use for prevision. Usually this is used as an input by the player to regulate the toss force. Apply it **here**, then pass `TossForceResult` / `GetLastValidPrevisionForce` into Toss/Spawn as-is (those nodes also have a ForceMulti pin; the implementation does not multiply again).
 
 Outputs:
 * ![Icon_Vector](https://github.com/Klian326/UnrealDocResources/assets/48155922/33654158-b193-46c8-bccb-c6c97b127bbc) **TossForceResult** = Return how much force should be applied if prevision is valid
@@ -93,9 +106,14 @@ These two functions are used to toss an existing actor, or spawn and toss a spec
 
 ![image](https://github.com/Klian326/-Public-ReplicatedToss/assets/48155922/437637fc-3fd4-4a4f-8bc5-31ce4a7bf645)
 
+### Get Last Valid Prevision Force / Prevision Is Valid Currently
+
+* **GetLastValidPrevisionForce** — last force that a **successful** prevision produced. If the current tick is invalid, this should still be the previous good one (use this on release).
+* **PrevisionIsValidCurrently** — latched validity (`True` / not), replicated to other machines. It is **not** “this frame only”.
+
 ### Get Aim Trail
 
-Return a pointer to current Aim Trail Niagara System Instance
+Return a pointer to current Aim Trail Niagara System Instance. Shipped system reads **`User.PointArray`**. `ArchOutPoints` is the replicated point list (unreliable client → server when `bReplicatesPrevision` is on).
 
 ![image](https://github.com/Klian326/-Public-ReplicatedToss/assets/48155922/3910716d-59b5-4e3d-abcc-6e5af2df906d)
 

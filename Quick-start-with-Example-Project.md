@@ -4,7 +4,7 @@
 
 ## Install and run the plugin
 * Install the plugin from the Marketplace for your Unreal Engine version
-* Download the [example project](https://github.com/Klian326/-Public-ReplicatedToss/releases/tag/ExampleProjectUE5.1_v1)
+* Download the [example project](https://github.com/Klian326/-Public-ReplicatedToss/releases/tag/ExampleProjectUE5.1_v1) (public package is **UE5.1**; current plugin builds also target newer engine versions — keep the plugin matching your engine)
 * You can keep the plugin inside the engine folder (_.../Engine/Plugins/Marketplace/_) or you can move it inside your project's folder (_.../YourProject/Plugins/_)
 * Run the project and make sure the plugin is enabled
 
